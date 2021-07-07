@@ -76,4 +76,4 @@ Dealing with the best case first, this happens because the file may be empty whe
 
 In the worst case, the shader will be recompiled twice. This is fine if the shader is small, but if you were recompiling a complex shader with thousands of permutations, this can become a problem really quickly. I also recall that shaders were mysteriously compiling twice when saved with VSCode back in ▒▒▒▒▒▒▒, for this exact reason.
 
-The only way around this may perhaps be to ignore a request for recompilation if no changes to the shader have been made.
+The only way around having the shader recompile twice may perhaps be to ignore a request for recompilation if no changes to the shader have been made. This however, will still not solve the issue of our logger printing out erroneous errors when the first save produces invalid or empty files. This is of course much less of an issue than double recompilations.
