@@ -75,3 +75,5 @@ https://github.com/nodejs/node/issues/6112.
 Dealing with the best case first, this happens because the file may be empty when the first signal occurs. It is very likely for DXC to throw an "Entry point not found" error when attempting to compile the shader.
 
 In the worst case, the shader will be recompiled twice. This is fine if the shader is small, but if you were recompiling a complex shader with thousands of permutations, this can become a problem really quickly. I also recall that shaders were mysteriously compiling twice when saved with VSCode back in ▒▒▒▒▒▒▒, for this exact reason.
+
+The only way around this may perhaps be to ignore a request for recompilation if no changes to the shader have been made.
